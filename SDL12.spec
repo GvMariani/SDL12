@@ -1,23 +1,24 @@
-%define		fname	SDL
-%define		api	1.2
-%define		major	0
-%define		libname	%mklibname %{fname} %{api} %{major}
-%define		devname	%mklibname %{fname} -d
+%define	fname	SDL
+%define	api	1.2
+%define	major	0
+%define	libname	%mklibname %{fname} %{api} %{major}
+%define	devname	%mklibname %{fname} -d
+
 %global		_disable_lto 1
 
-%define		build_plugins	0
-%define		build_directfb	0
-%define		build_ggi	0
-%define		build_aalib	1
+%define	build_plugins	0
+%define	build_directfb	0
+%define	build_ggi	0
+%define	build_aalib	1
 
 Summary:	Simple DirectMedia Layer
 Name:	SDL12
-Version:	1.2.76
+Version:	1.2.78
 Release:	1
-License:	LGPLv2+
+License:	LGPL-2.0-or-later
 Group:		System/Libraries
 Url:		https://github.com/libsdl-org/sdl12-compat
-Source0:	https://github.com/libsdl-org/sdl12-compat/archive/refs/tags/release-%{version}.tar.gz
+Source0:	https://github.com/libsdl-org/sdl12-compat/archive/refs/tags/sdl12-compat-release-%{version}.tar.gz
 
 BuildRequires:	chrpath
 %ifarch %{ix86}
@@ -110,7 +111,6 @@ This package provides GGI video support as a plugin to SDL.
 
 %files -n %{libname}-video-ggi
 %{_libdir}/SDL/video_ggi.*
-
 %endif
 
 #-----------------------------------------------------------------------------
